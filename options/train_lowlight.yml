@@ -1,11 +1,11 @@
-# LL-DAWGNet training
+# LL-DAWGNet training (settings of Sec. 4.3 of the paper)
 GPU: [0]
 SEED: 4
 
 OPTIM:
   BATCH: 8
-  EPOCHS: 400          # TODO: the released checkpoint is from epoch 620 - confirm the schedule used
-  LR_INITIAL: 2e-4
+  EPOCHS: 500
+  LR_INITIAL: 8e-4
   LR_MIN: 1e-6
 
 TRAINING:
