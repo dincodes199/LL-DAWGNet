@@ -57,7 +57,9 @@ python enhance.py --weights weights/lldawgnet.pth --input path/to/images --outpu
 python train.py --opt options/train_lowlight.yml
 ```
 
-Loss: MSE + 0.2 × (1 − MS-SSIM). Adam (2e-4 → 1e-6, cosine, 3 warm-up epochs), batch 8, 256×256 patches, seed 4.
+Loss: MSE + 0.2 x (1 - MS-SSIM). Adam (cosine schedule to 1e-6, 3 warm-up epochs), batch 8, 256x256 patches, seed 4.
+
+The released checkpoint `lldawgnet.pth` reproduces Table 1 of the paper on the 66-image iSAID-dark validation set (25.48 dB / 0.799 with `test.py`).
 
 ## Citation
 
