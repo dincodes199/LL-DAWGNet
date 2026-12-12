@@ -1,0 +1,11 @@
+torch>=1.12
+torchvision>=0.13
+numpy
+opencv-python
+Pillow
+PyYAML
+tqdm
+natsort
+pytorch-msssim
+warmup-scheduler
+thop          # optional, only for the FLOPs printout

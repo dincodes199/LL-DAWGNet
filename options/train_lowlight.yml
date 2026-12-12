@@ -1,0 +1,21 @@
+# LL-DAWGNet training
+GPU: [0]
+SEED: 4
+
+OPTIM:
+  BATCH: 8
+  EPOCHS: 400          # TODO: the released checkpoint is from epoch 620 - confirm the schedule used
+  LR_INITIAL: 2e-4
+  LR_MIN: 1e-6
+
+TRAINING:
+  MODEL_NAME: 'LLDAWGNet'
+  VAL_INTERVAL: 10
+  NUM_WORKS: 4
+  RESUME: False
+  TRAIN_PS: [256, 256]
+  VAL_PS: [256, 256]
+  TRAIN_DIR: './datasets/iSAID-dark/train_data'   # contains input/ and target/
+  VAL_DIR: './datasets/iSAID-dark/val_data'       # contains input/ and target/
+  SAVE_DIR: 'checkpoints'
+  SAVE_EVERY_VAL: False
