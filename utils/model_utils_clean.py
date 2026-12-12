@@ -5,7 +5,10 @@ import torch
 
 def load_weights(model, path, device="cpu"):
     """Load a checkpoint saved by train.py (handles 'module.' prefixes and thop buffers)."""
-    ckpt = torch.load(path, map_location=device, weights_only=False)
+    try:
+        ckpt = torch.load(path, map_location=device, weights_only=False)
+    except TypeError:  # PyTorch < 1.13 has no weights_only argument
+        ckpt = torch.load(path, map_location=device)
     sd = ckpt.get("state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
     clean = OrderedDict()
     for k, v in sd.items():
